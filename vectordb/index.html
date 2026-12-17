@@ -3,216 +3,162 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Theoretically-sound and Practically-efficient Vector Data Retrieval</title>
-  <meta name="description" content="Project webpage for Theoretically-sound and Practically-efficient Vector Data Retrieval (VectorDB)." />
+  <title>rVecDb: Relational-Vector Databases | InDeX Lab</title>
+  <meta name="description" content="Relational-vector databases bring relational queries to schema-structured embeddings." />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <link rel="canonical" href="https://uic-indexlab.github.io/vectordb/" />
-  <meta property="og:title" content="Theoretically-sound and Practically-efficient Vector Data Retrieval" />
-  <meta property="og:description" content="Project webpage for Theoretically-sound and Practically-efficient Vector Data Retrieval (VectorDB)." />
+  <meta property="og:title" content="rVecDb: Relational-Vector Databases" />
+  <meta property="og:description" content="Relational queries over schema-structured embeddings, from InDeX Lab at UIC." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://uic-indexlab.github.io/vectordb/" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta property="og:image" content="https://i.ytimg.com/vi/0eo4znZNkbs/hqdefault.jpg" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <header class="hero" id="top">
-    <div class="container hero-inner">
-      <div class="hero-layout">
-        <div class="hero-main">
-          <div class="eyebrow">Project Website</div>
-          <h4>Theoretically-sound and Practically-efficient</h4>
-          <h1>Vector Data Retrieval</h1>
-          <p class="subtitle">
-            bridging rigorous retrieval foundations with deployable vector database systems
-          </p>
-          <p class="hero-text">
-            This project studies the algorithmic and systems foundations of vector retrieval, with emphasis on ranked retrieval, similarity search, and random-access operations that make modern vector databases and RAG pipelines both efficient and reliable.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#overview">Project Overview</a>
-            <a class="button button-secondary" href="#publications">Publications</a>
-          </div>
-        </div>
-
-        <aside class="hero-toc" aria-label="Table of contents">
-          <p class="section-label">Table of Content</p>
-          <nav class="toc-inner">
-            <a href="#overview">Overview</a>
-            <a href="#directions">Research Directions</a>
-            <a href="#publications">Publications</a>
-            <a href="#team">Team</a>
-          </nav>
-        </aside>
-      </div>
+<body id="top">
+  <header class="site-header">
+    <div class="page-width header-inner">
+      <a class="brand" href="https://www.cs.uic.edu/~indexlab/">InDeX Lab <span> / UIC</span></a>
+      <nav aria-label="Page navigation">
+        <a href="#paper">Paper</a>
+        <a href="#podcast">Podcast</a>
+        <a href="#extended-scope">Related work</a>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <section class="section" id="overview">
-      <div class="container two-col">
-        <div>
-          <p class="section-label">Overview</p>
-          <h2>Why this project matters</h2>
-        </div>
-        <div>
-          <p>
-            The rapid rise of large language models (LLMs) and Retrieval-Augmented Generation (RAG) for information retrieval, question answering, and knowledge-intensive reasoning, together with the growing prevalence of large-scale unstructured data, has driven the emergence of vector database management systems. These systems extend traditional database architectures by efficiently storing, indexing, and querying vector representations such as embeddings, which now sit at the core of many machine learning and AI applications.
-          </p>
-          <p>
-            At the heart of this landscape are ranked retrieval and similarity search. These problems underpin vector database systems, nearest-neighbor search, and retrieval pipelines in LLM-based applications, where both efficiency and reliability are essential. Classical approximate nearest neighbor algorithms provide strong theoretical guarantees but often fail to scale in practice, while heuristic methods perform remarkably well empirically yet offer little in the way of provable guarantees.
-          </p>
-          <p>
-            This project focuses on closing that gap. In particular, it studies how to design vector retrieval methods that preserve the rigor of theory while matching the performance expectations of real-world systems. A central challenge is that many ANN and ranked retrieval algorithms are optimized for top-<em>k</em> search when <em>k</em> is small, but modern interactive data systems also require random access to dynamically ordered items over high-dimensional feature spaces.
-          </p>
-          <p>
-            By connecting data management theory with practical systems building, VectorDB aims to support a new generation of vector retrieval engines that are scalable, analyzable, and dependable enough for production use in search, recommendation, multimodal analytics, and LLM-powered reasoning.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section alt" id="directions">
-      <div class="container two-col">
-        <div>
-          <p class="section-label">Research Directions</p>
-          <h2>What we do</h2>
-        </div>
-        <div>
-          <div class="card">
-            <p class="section-intro">
-              Our research examines the foundations and systems questions needed to make vector retrieval both theoretically principled and practically effective. The project asks:
-            </p>
-            <ul class="paper-points">
-              <li>How can we bridge the longstanding gap between theoretically grounded ANN algorithms and the heuristic methods that dominate practical vector search engines?</li>
-              <li>How can ranked retrieval and similarity search be made reliable enough for deployment in vector databases, RAG systems, and other knowledge-intensive AI pipelines?</li>
-              <li>How can we develop efficient algorithms for random-access ranked retrieval, where ordering is defined dynamically over high-dimensional vector spaces rather than by fixed relational attributes?</li>
-              <li>How should indexing, pruning, and access methods be redesigned so that random access and exploration remain efficient even when top-<em>k</em> is not the only retrieval mode that matters?</li>
-              <li>What theoretical guarantees are most useful in practice for vector data systems: approximation quality, stability, latency bounds, memory efficiency, or robustness under distribution shift?</li>
-              <li>How can vector retrieval algorithms better support interactive exploration, hybrid search, and adaptive ranking in systems that combine structured data, embeddings, and learned query operators?</li>
-              <li>How can these ideas inform end-to-end vector database architectures that are not only fast on benchmarks, but also dependable, maintainable, and extensible in real deployments?</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="publications">
-      <div class="container">
-        <p class="section-label">Project outcomes</p>
-        <h2>Publications</h2>
-        <p class="section-intro">
-          This section will track publications on vector databases, ranked retrieval, similarity search, and random-access algorithms for high-dimensional data systems.
+  <main class="page-width">
+    <article>
+      <header class="article-header">
+        <p class="kicker">InDeX Lab research</p>
+        <h1>rVecDb</h1>
+        <p class="dek">Toward relational-vector databases with schema-structured embeddings</p>
+        <p class="byline" id="team">
+          <a href="https://www.cs.uic.edu/~asudeh/">Abolfazl Asudeh</a>,
+          <a href="https://mohsendehghankar.github.io/">Mohsen Dehghankar</a>, and
+          <a href="https://merfanian.github.io/">Mahdi Erfanian</a>
+          <span>University of Illinois Chicago</span>
         </p>
+        <p class="article-links" id="publications"><a href="https://arxiv.org/abs/2611.35438">Read the paper <span aria-hidden="true">&rarr;</span></a> <a href="https://github.com/UIC-InDeXLab/rVecDB">Code and data <span aria-hidden="true">&rarr;</span></a></p>
+      </header>
 
-        <div class="pub-layout">
-          <aside class="pub-toc">
-            <h3>Publications</h3>
-            <ol>
-              <li><a href="#henn-corr-2025">HENN</a></li>
-              <li><a href="#random-access-2026">Random Access</a></li>
+      <div class="page-layout">
+        <div class="article-body">
+          <section id="paper">
+            <p class="lead" id="overview">What if a vector database could query the meaning inside an embedding, not just the metadata stored beside it?</p>
+            <p>Today, vector databases use embeddings to find similar objects, but usually depend on separately stored attributes for filtering, joins, and other relational operations. Those attributes may be missing, costly to curate, or hard to express as fixed labels.</p>
+            <p>Our work introduces <strong>relational-vector databases</strong> and <strong>schema-structured embeddings</strong> (SSEs). An SSE organizes a vector into blocks aligned with semantic facets. A block can also have nested prefixes that represent different levels of a hierarchy.</p>
+
+            <figure class="schema-figure" aria-labelledby="schema-caption">
+              <div class="schema-vector" role="img" aria-label="One embedding divided into taxonomy, habitat, and residual blocks">
+                <div class="schema-block taxonomy"><span>Taxonomy</span><small>order / family / genus</small></div>
+                <div class="schema-block habitat"><span>Habitat</span><small>semantic facet</small></div>
+                <div class="schema-block residual"><span>Residual</span><small>general similarity</small></div>
+              </div>
+              <figcaption id="schema-caption">A schema-structured embedding can represent several facets in one vector. Adapted from the model in the <a href="https://arxiv.org/abs/2611.35438">paper</a>.</figcaption>
+            </figure>
+
+            <p>For example, a query can use one animal image to specify a habitat, then rank the results by similarity to another animal at a chosen level of taxonomy. These facets remain continuous spaces, so comparisons are not restricted to a predefined vocabulary.</p>
+            <p id="directions">The paper formulates filtering, ranking, joins, grouping, and aggregation over these spaces, and studies how to learn the embeddings and align shared join keys across relations. Experiments on four datasets evaluate the model; indexing and query optimization remain open research directions.</p>
+
+            <blockquote>
+              <p>“Vector databases are the future of databases.”</p>
+              <cite>— Abolfazl Asudeh, <a href="https://www.youtube.com/watch?v=ZeztRrCsBnw">Weaviate Podcast clip</a></cite>
+            </blockquote>
+          </section>
+
+          <section id="podcast" class="article-section">
+            <p class="kicker">Weaviate Podcast · Episode 151</p>
+            <h2>A conversation about relational-vector databases</h2>
+            <p>We joined the Weaviate Podcast to discuss the ideas behind rVecDb, how structured embeddings are learned, and the database questions they open up.</p>
+            <a class="video-feature" href="https://www.youtube.com/watch?v=0eo4znZNkbs" aria-label="Watch the full Weaviate podcast on YouTube">
+              <img src="https://i.ytimg.com/vi/0eo4znZNkbs/hqdefault.jpg" alt="Preview of the Weaviate podcast on relational vector databases" width="480" height="360" loading="lazy" />
+              <span class="play-icon" aria-hidden="true">&#9654;</span>
+              <span class="video-label">Watch the full conversation</span>
+            </a>
+
+            <h3>In this episode</h3>
+            <ol class="chapters">
+              <li><a href="https://www.youtube.com/watch?v=0eo4znZNkbs&amp;t=0s"><time>00:00</time><span>Welcome <small>Meet the guests and their research.</small></span></a></li>
+              <li><a href="https://www.youtube.com/watch?v=0eo4znZNkbs&amp;t=254s"><time>04:14</time><span>What is a relational vector database? <small>Bringing relational operations into embeddings.</small></span></a></li>
+              <li><a href="https://www.youtube.com/watch?v=0eo4znZNkbs&amp;t=720s"><time>12:00</time><span>Content vs. metadata <small>Explicit attributes and latent semantics.</small></span></a></li>
+              <li><a href="https://www.youtube.com/watch?v=0eo4znZNkbs&amp;t=931s"><time>15:31</time><span>Interpretable embeddings with Jev <small>Comparing interpretable and structured representations.</small></span></a></li>
+              <li><a href="https://www.youtube.com/watch?v=0eo4znZNkbs&amp;t=1243s"><time>20:43</time><span>Multi-aspect embeddings <small>Representing multiple notions of similarity.</small></span></a></li>
+              <li><a href="https://www.youtube.com/watch?v=0eo4znZNkbs&amp;t=1649s"><time>27:29</time><span>Schema-structured embeddings <small>Learning semantic blocks and hierarchical prefixes.</small></span></a></li>
+              <li><a href="https://www.youtube.com/watch?v=0eo4znZNkbs&amp;t=2095s"><time>34:55</time><span>Block columnar storage <small>Storage and indexing for semantic blocks.</small></span></a></li>
+              <li><a href="https://www.youtube.com/watch?v=0eo4znZNkbs&amp;t=2672s"><time>44:32</time><span>Vector databases for sparse attention <small>Retrieval, KV caches, and sparse attention.</small></span></a></li>
+              <li><a href="https://www.youtube.com/watch?v=0eo4znZNkbs&amp;t=3045s"><time>50:45</time><span>AI SQL and vector databases <small>Embeddings and query-time AI operators.</small></span></a></li>
+              <li><a href="https://www.youtube.com/watch?v=0eo4znZNkbs&amp;t=3477s"><time>57:57</time><span>Exciting directions for AI <small>Efficient inference and trustworthy AI.</small></span></a></li>
             </ol>
-            <p class="toc-note">This list will be updated as project papers are added.</p>
-          </aside>
 
-          <div class="pub-content">
-            <article class="paper-card" id="henn-corr-2025">
-              <div class="paper-tag">CoRR 2025</div>
-              <h3>HENN: A Hierarchical Epsilon Net Navigation Graph for Approximate Nearest Neighbor Search</h3>
-              <p class="paper-meta">
-                Mohsen Dehghankar and Abolfazl Asudeh · <em>CoRR</em> abs/2505.17368, 2025
-              </p>
-              <div class="paper-feature">
-                <figure class="paper-figure">
-                  <img src="imgs/HENN.jpg" alt="Illustration for the HENN paper on hierarchical graph indexing for approximate nearest neighbor search">
-                </figure>
+            <h3>Selected clips</h3>
+            <div class="clip-grid">
+              <a class="clip" href="https://www.youtube.com/watch?v=ZeztRrCsBnw">
+                <span class="clip-image"><img src="https://i.ytimg.com/vi/ZeztRrCsBnw/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" /><span class="play-icon" aria-hidden="true">&#9654;</span></span>
+                <span>Vector databases are the future of databases</span>
+              </a>
+              <a class="clip" href="https://www.youtube.com/watch?v=0IrgCiNgtlg">
+                <span class="clip-image"><img src="https://i.ytimg.com/vi/0IrgCiNgtlg/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" /><span class="play-icon" aria-hidden="true">&#9654;</span></span>
+                <span>Interpretable embeddings with Jev</span>
+              </a>
+              <a class="clip" href="https://www.youtube.com/watch?v=vwhq2lSEKFA">
+                <span class="clip-image"><img src="https://i.ytimg.com/vi/vwhq2lSEKFA/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" /><span class="play-icon" aria-hidden="true">&#9654;</span></span>
+                <span>Columnar storage for vector databases</span>
+              </a>
+              <a class="clip" href="https://www.youtube.com/watch?v=6ODBX3_jYf0">
+                <span class="clip-image"><img src="https://i.ytimg.com/vi/6ODBX3_jYf0/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" /><span class="play-icon" aria-hidden="true">&#9654;</span></span>
+                <span>AI SQL and vector databases</span>
+              </a>
+            </div>
+          </section>
 
-                <div class="paper-feature-copy">
-                  <p>
-                    Hierarchical graph-based algorithms such as HNSW have become the dominant practical approach for Approximate Nearest Neighbor search, yet their success has long outpaced their theory. They achieve strong empirical performance, but their reliance on randomized heuristic graph construction leaves open critical questions about query-time guarantees and worst-case recall. At the same time, many theoretically grounded ANN structures remain difficult to implement and rarely match the scale or simplicity demanded by real systems.
-                  </p>
-                  <p>
-                    This paper introduces <em>HENN</em>, the Hierarchical Epsilon Net Navigation Graph, as a graph-based indexing structure that combines rigorous guarantees with practical efficiency. Built on the theory of <em>&epsilon;</em>-nets, HENN guarantees polylogarithmic worst-case query time while preserving high recall and keeping implementation overhead low enough to remain realistic for deployment.
-                  </p>
-                  <p>
-                    Beyond proposing a new structure, the paper also gives theoretical insight into the empirical success of HNSW by establishing a probabilistic polylogarithmic query-time bound for it. That comparison is important, because prior hierarchical methods may degrade to linear query time under adversarial inputs, whereas HENN maintains provable performance independent of the underlying data distribution.
-                  </p>
-                  <p>
-                    Extensive experiments show that HENN achieves faster query time while maintaining competitive recall across a range of data distributions, including adversarial settings. The overall result is a robust and scalable ANN solution that closes part of the longstanding gap between principled retrieval theory and high-performance vector search in practice.
-                  </p>
-                  <p class="paper-citation">
-                    Citation: Dehghankar, Mohsen, and Abolfazl Asudeh. 2025. <em>HENN: A Hierarchical Epsilon Net Navigation Graph for Approximate Nearest Neighbor Search</em>. Preprint, CoRR abs/2505.17368.
-                  </p>
-                  <p class="paper-links">
-                    <a href="https://arxiv.org/pdf/2505.17368" target="_blank" rel="noopener noreferrer">Paper</a>
-                  </p>
-                </div>
+          <section id="extended-scope" class="article-section">
+            <p class="kicker">Extended scope</p>
+            <h2>More on vector data retrieval</h2>
+            <p>Our broader work also studies principled nearest-neighbor search and random access to dynamically ranked data.</p>
+            <article class="related-paper" id="henn-corr-2025">
+              <img src="imgs/HENN.jpg" alt="Illustration of the HENN indexing structure" width="380" loading="lazy" />
+              <div>
+                <p class="paper-meta">CoRR · 2025</p>
+                <h3>HENN: A Hierarchical Epsilon Net Navigation Graph for Approximate Nearest Neighbor Search</h3>
+                <p>Mohsen Dehghankar and Abolfazl Asudeh</p>
+                <p>An epsilon-net-based graph connecting practical ANN search with provable query-time guarantees.</p>
+                <a href="https://arxiv.org/pdf/2505.17368">Read the paper &rarr;</a>
               </div>
             </article>
-
-            <article class="paper-card" id="random-access-2026">
-              <div class="paper-tag">KDD 2026</div>
-              <h3>Random-Access Ranked Retrieval and Similarity Search</h3>
-              <p class="paper-meta">
-                Mohsen Dehghankar, Abolfazl Asudeh, Raghav Mittal, Suraj Shetiya, and Gautam Das · In KDD, 2026
-              </p>
-              <div class="paper-feature">
-                <figure class="paper-figure">
-                  <img src="imgs/randomaccess.jpg" alt="Illustration for the Random Access paper on ranked retrieval and similarity search">
-                </figure>
-
-                <div class="paper-feature-copy">
-                  <p>
-                    Random access is a fundamental operation behind many efficient search and exploration algorithms, but modern interactive data systems increasingly rely on ranked retrieval and similarity search where orderings are defined dynamically over high-dimensional feature spaces. That shift creates a new challenge: how can systems directly access the tuple at a desired rank when the ranking itself is induced by geometric or embedding-based structure rather than static stored attributes?
-                  </p>
-                  <p>
-                    This paper formalizes the <em>Random-Access Ranked Retrieval</em> (RAR) problem and extends the framework to similarity search. On the theoretical side, it develops an efficient algorithm based on geometric arrangements that achieves logarithmic query time. However, because that approach incurs exponential space complexity in high dimensions, the work also introduces a second family of algorithms based on <em>&epsilon;</em>-sampling that use only linear space.
-                  </p>
-                  <p>
-                    Since exactly locating the tuple at a specific rank is closely tied to the range counting problem and therefore inherently difficult, the paper further defines a relaxed variant called <em>&kappa;</em>-Random-Access Ranked Retrieval. Instead of returning one exact tuple, this formulation returns a small subset of size <em>&kappa;</em> guaranteed to contain the target item. To support this efficiently, the work introduces an intermediate problem, <em>Stripe Range Retrieval</em> (SRR), together with a hierarchical sampling data structure specialized for narrow stripe queries.
-                  </p>
-                  <p>
-                    The resulting methods achieve practical scalability across both dataset size and dimensionality. The paper proves near-optimal bounds for the proposed algorithms and validates them experimentally on real and synthetic datasets, showing scalability to millions of tuples and hundreds of dimensions while supporting efficient ranked retrieval and similarity search.
-                  </p>
-                  <p class="paper-citation">
-                    Citation: Mohsen Dehghankar, Abolfazl Asudeh, Raghav Mittal, Suraj Shetiya, and Gautam Das. <em>Random-Access Ranked Retrieval and Similarity Search</em>. In Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2 (KDD ’26), August 09–13, 2026, Jeju Island, Republic of Korea. ACM, New York, NY, USA, 12 pages. <a href="https://doi.org/10.1145/3770855.3817969">https://doi.org/10.1145/3770855.3817969</a>
-                  </p>
-                </div>
+            <article class="related-paper" id="random-access-2026">
+              <img src="imgs/randomaccess.jpg" alt="Illustration of random-access ranked retrieval and similarity search" width="380" loading="lazy" />
+              <div>
+                <p class="paper-meta">KDD · 2026</p>
+                <h3>Random-Access Ranked Retrieval and Similarity Search</h3>
+                <p>Mohsen Dehghankar, Abolfazl Asudeh, Raghav Mittal, Suraj Shetiya, and Gautam Das</p>
+                <p>Algorithms for accessing a desired rank in dynamically ordered high-dimensional data.</p>
+                <a href="https://doi.org/10.1145/3770855.3817969">Read the paper &rarr;</a>
               </div>
             </article>
-          </div>
+          </section>
         </div>
-      </div>
-    </section>
 
-    <section class="section" id="team">
-      <div class="container two-col">
-        <div>
-          <p class="section-label">Team</p>
-          <h2>Project investigators</h2>
-        </div>
-        <div class="team-list">
-          <div class="team-item">
-            <h3><a href="https://www.cs.uic.edu/~asudeh/" target="_blank" rel="noopener noreferrer">A. Asudeh</a></h3>
-            <p>Faculty</p>
-          </div>
-          <div class="team-item">
-            <h3><a href="https://mohsendehghankar.github.io/" target="_blank" rel="noopener noreferrer">Mohsen Dehghankar</a></h3>
-            <p>Lead PhD Student</p>
-          </div>
-        </div>
+        <aside class="sidebar" aria-label="Discussion and resources">
+          <section class="sidebar-section">
+            <h2>Recent tweets</h2>
+            <p>Live posts are not connected. X requires API access to search for conversations.</p>
+            <a href="https://x.com/search?q=%28%22rVecDB%22%20OR%20%222611.35438%22%20OR%20%22relational%20vector%20databases%22%29&amp;src=typed_query&amp;f=live">Search on X &rarr;</a>
+          </section>
+          <section class="sidebar-section">
+            <h2>On Reddit</h2>
+            <p>Live discussions are not connected. Reddit search requires approved API access.</p>
+            <a href="https://www.reddit.com/search/?q=rVecDB%20OR%20%222611.35438%22%20OR%20%22relational%20vector%20databases%22&amp;sort=new">Search on Reddit &rarr;</a>
+          </section>
+        </aside>
       </div>
-    </section>
+    </article>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>Theoretically-sound and Practically-efficient Vector Data Retrieval</p>
-      <p>InDeX Lab · UIC Computer Science</p>
+    <div class="page-width footer-inner">
+      <a href="https://www.cs.uic.edu/~indexlab/">InDeX Lab</a>
+      <span>University of Illinois Chicago</span>
     </div>
   </footer>
-
-  <script src="script.js"></script>
 </body>
 </html>
