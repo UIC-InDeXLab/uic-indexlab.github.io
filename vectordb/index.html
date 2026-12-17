@@ -32,6 +32,10 @@
         <p class="kicker">InDeX Lab research</p>
         <h1>rVecDb</h1>
         <p class="dek">Toward relational-vector databases with schema-structured embeddings</p>
+        <blockquote class="header-quote">
+          <p>“Vector databases are the future of databases.”</p>
+          <cite>— Abolfazl Asudeh, <a href="https://www.youtube.com/watch?v=ZeztRrCsBnw">Weaviate Podcast clip</a></cite>
+        </blockquote>
         <p class="byline" id="team">
           <a href="https://www.cs.uic.edu/~asudeh/">Abolfazl Asudeh</a>,
           <a href="https://mohsendehghankar.github.io/">Mohsen Dehghankar</a>, and
@@ -43,6 +47,10 @@
 
       <div class="page-layout">
         <div class="article-body">
+          <figure class="explainer">
+            <iframe src="https://www.youtube-nocookie.com/embed/oXHulcv6TIU" title="Relational Vector Databases: An Animated Explainer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <figcaption>Animation created by Connor Shorten for the <a href="https://www.youtube.com/watch?v=oXHulcv6TIU">Weaviate Podcast</a>.</figcaption>
+          </figure>
           <section id="paper">
             <p class="lead" id="overview">What if a vector database could query the meaning inside an embedding, not just the metadata stored beside it?</p>
             <p>Today, vector databases use embeddings to find similar objects, but usually depend on separately stored attributes for filtering, joins, and other relational operations. Those attributes may be missing, costly to curate, or hard to express as fixed labels.</p>
@@ -60,10 +68,6 @@
             <p>For example, a query can use one animal image to specify a habitat, then rank the results by similarity to another animal at a chosen level of taxonomy. These facets remain continuous spaces, so comparisons are not restricted to a predefined vocabulary.</p>
             <p id="directions">The paper formulates filtering, ranking, joins, grouping, and aggregation over these spaces, and studies how to learn the embeddings and align shared join keys across relations. Experiments on four datasets evaluate the model; indexing and query optimization remain open research directions.</p>
 
-            <blockquote>
-              <p>“Vector databases are the future of databases.”</p>
-              <cite>— Abolfazl Asudeh, <a href="https://www.youtube.com/watch?v=ZeztRrCsBnw">Weaviate Podcast clip</a></cite>
-            </blockquote>
           </section>
 
           <section id="podcast" class="article-section">
