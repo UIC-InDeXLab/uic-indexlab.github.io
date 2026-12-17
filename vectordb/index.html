@@ -12,7 +12,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://uic-indexlab.github.io/vectordb/" />
   <meta property="og:image" content="https://i.ytimg.com/vi/0eo4znZNkbs/hqdefault.jpg" />
-  <link rel="stylesheet" href="style.css?v=1515365" />
+  <link rel="stylesheet" href="style.css?v=20261217-2" />
 </head>
 <body id="top">
   <header class="site-header">
@@ -47,24 +47,37 @@
 
       <div class="page-layout">
         <div class="article-body">
-          <figure class="explainer">
-            <iframe src="https://www.youtube-nocookie.com/embed/oXHulcv6TIU" title="Relational Vector Databases: An Animated Explainer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            <figcaption>Animation created by Connor Shorten for the <a href="https://www.youtube.com/watch?v=oXHulcv6TIU">Weaviate Podcast</a>.</figcaption>
-          </figure>
           <section id="paper">
             <p class="lead" id="overview">What if a vector database could query the meaning inside an embedding, not just the metadata stored beside it?</p>
             <p>Today, vector databases use embeddings to find similar objects, but usually depend on separately stored attributes for filtering, joins, and other relational operations. Those attributes may be missing, costly to curate, or hard to express as fixed labels.</p>
             <p>Our work introduces <strong>relational-vector databases</strong> and <strong>schema-structured embeddings</strong> (SSEs). An SSE organizes a vector into blocks aligned with semantic facets. A block can also have nested prefixes that represent different levels of a hierarchy.</p>
 
-            <figure class="schema-figure" aria-labelledby="schema-caption">
-              <div class="schema-vector" role="img" aria-label="One embedding divided into taxonomy, habitat, and residual blocks">
-                <div class="schema-block taxonomy"><span>Taxonomy</span><small>order / family / genus</small></div>
-                <div class="schema-block habitat"><span>Habitat</span><small>semantic facet</small></div>
-                <div class="schema-block residual"><span>Residual</span><small>general similarity</small></div>
-              </div>
-              <figcaption id="schema-caption">A schema-structured embedding can represent several facets in one vector. Adapted from the model in the <a href="https://arxiv.org/abs/2611.35438">paper</a>.</figcaption>
-            </figure>
+          </section>
+        </div>
 
+        <aside class="sidebar" aria-label="Discussion and resources">
+          <section class="sidebar-section">
+            <h2>Recent tweets</h2>
+            <p>Live posts are not connected. X requires API access to search for conversations.</p>
+            <a href="https://x.com/search?q=%28%22rVecDB%22%20OR%20%222611.35438%22%20OR%20%22relational%20vector%20databases%22%29&amp;src=typed_query&amp;f=live">Search on X &rarr;</a>
+          </section>
+          <section class="sidebar-section">
+            <h2>On Reddit</h2>
+            <p>Live discussions are not connected. Reddit search requires approved API access.</p>
+            <a href="https://www.reddit.com/search/?q=rVecDB%20OR%20%222611.35438%22%20OR%20%22relational%20vector%20databases%22&amp;sort=new">Search on Reddit &rarr;</a>
+          </section>
+        </aside>
+      </div>
+
+      <figure class="explainer">
+        <h2>Watch the animation</h2>
+        <iframe src="https://www.youtube-nocookie.com/embed/oXHulcv6TIU" title="Relational Vector Databases: An Animated Explainer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <figcaption>Animation created by Connor Shorten for the <a href="https://www.youtube.com/watch?v=oXHulcv6TIU">Weaviate Podcast</a>.</figcaption>
+      </figure>
+
+      <div class="page-layout">
+        <div class="article-body">
+          <section>
             <p>For example, a query can use one animal image to specify a habitat, then rank the results by similarity to another animal at a chosen level of taxonomy. These facets remain continuous spaces, so comparisons are not restricted to a predefined vocabulary.</p>
             <p id="directions">The paper formulates filtering, ranking, joins, grouping, and aggregation over these spaces, and studies how to learn the embeddings and align shared join keys across relations. Experiments on four datasets evaluate the model; indexing and query optimization remain open research directions.</p>
 
@@ -142,18 +155,6 @@
           </section>
         </div>
 
-        <aside class="sidebar" aria-label="Discussion and resources">
-          <section class="sidebar-section">
-            <h2>Recent tweets</h2>
-            <p>Live posts are not connected. X requires API access to search for conversations.</p>
-            <a href="https://x.com/search?q=%28%22rVecDB%22%20OR%20%222611.35438%22%20OR%20%22relational%20vector%20databases%22%29&amp;src=typed_query&amp;f=live">Search on X &rarr;</a>
-          </section>
-          <section class="sidebar-section">
-            <h2>On Reddit</h2>
-            <p>Live discussions are not connected. Reddit search requires approved API access.</p>
-            <a href="https://www.reddit.com/search/?q=rVecDB%20OR%20%222611.35438%22%20OR%20%22relational%20vector%20databases%22&amp;sort=new">Search on Reddit &rarr;</a>
-          </section>
-        </aside>
       </div>
     </article>
   </main>
